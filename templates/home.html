@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Algerian Forest Fire Prediction</title>
+</head>
+
+<body>
+
+    <h1>Algerian Forest Fire Prediction</h1>
+
+    <p>
+        Fill in the environmental and regional details below to predict
+        forest fire risk using Ridge Regression.
+    </p>
+
+    <form action="/predictdata" method="post">
+
+        <label>Temperature (°C)</label><br>
+        <input type="text" name="Temperature" required><br><br>
+
+        <label>Relative Humidity (RH)</label><br>
+        <input type="text" name="RH" required><br><br>
+
+        <label>Wind Speed (Ws)</label><br>
+        <input type="text" name="Ws" required><br><br>
+
+        <label>Rain (mm)</label><br>
+        <input type="text" name="Rain" required><br><br>
+
+        <label>FFMC</label><br>
+        <input type="text" name="FFMC" required><br><br>
+
+        <label>DMC</label><br>
+        <input type="text" name="DMC" required><br><br>
+
+        <label>ISI</label><br>
+        <input type="text" name="ISI" required><br><br>
+
+        <label>Classes (0 = No Fire, 1 = Fire)</label><br>
+        <input type="text" name="Classes" required><br><br>
+
+        <label>Region (1 = Bejaia, 2 = Sidi-Bel Abbes)</label><br>
+        <input type="text" name="Region" required><br><br>
+
+        <input type="submit" value="Predict">
+
+    </form>
+
+    <br>
+
+    {% if results %}
+        <h2>Prediction Result: {{ results }}</h2>
+    {% endif %}
+
+</body>
+</html>
